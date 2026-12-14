@@ -1,0 +1,143 @@
+---
+
+---
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>domains graveyard :(</title>
+		<link rel="icon" type="image/png" href="https://dl.xwx.tn/fav.png" />
+		<style>
+			html, body {
+				padding: 0;
+				margin: 0;
+				width: 100%;
+				min-height: 100dvh;
+				background: #0000AA;
+			}
+
+			.container {
+				width: 100%;
+				min-height: 100dvh;
+				padding: 16px;
+				box-sizing: border-box;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 6px;
+				text-align: center;
+				line-height: 1.5;
+				overflow-wrap: anywhere;
+
+				background: #0000AA;
+				color: white;
+				font-weight: bold;
+
+				font-family: monospace;
+			}
+
+			a {
+				color: red;
+			}
+
+			#toasty {
+				position: fixed;
+				right: -24px;
+				bottom: -24px;
+				z-index: 9999;
+				pointer-events: none;
+				transform: translateX(100%);
+				transition: transform 0.22s ease-out;
+			}
+
+			#toasty.show {
+				transform: translateX(0);
+			}
+
+			#toasty img {
+				display: block;
+				height: clamp(110px, 24vw, 180px);
+				width: auto;
+				max-width: 45vw;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<div>
+				<img src="/bsod.jpg" alt="Windows ME Blue Screen Error" style="width: 100%; max-width: 480px; height: auto; display: block;" />
+			</div>
+			<div>
+				Welcome to one of many useless domains i own :D! My main website is <a href="https://xwx.tn">xwx.tn</a>.
+			</div>
+			<div>
+				My other domains: <a href="https://coolasf.wtf">coolasf.wtf</a> / <a href="https://omk.quest">omk.quest</a> / <a href="https://newgrounds.my">newgrounds.my</a> / <a href="https://wierdo.pw">wierdo.pw</a> / <a href="https://autistic.moe">autistic.moe</a> / <a href="https://coolguys.lol">coolguys.lol</a> / <a href="https://cooltools.lol">cooltools.lol</a> / <a href="https://astron.my">astron.my</a> / <a href="https://graphene.best">graphene.best</a>
+			</div>
+			<div style="margin-top: 12px;">
+				<a href="https://xwx.tn" target="_blank" rel="noopener noreferrer"><img src="https://xwx.tn/blinkie.png" alt="xwx.tn" style="width: 150px; height: auto;" /></a>
+			</div>
+			<div style="margin-top: 8px;">
+				This site is FOSS: <a href="https://github.com/autistickun/domains-graveyard" target="_blank" rel="noopener noreferrer">github.com/autistickun/domains-graveyard</a>
+			</div>
+		</div>
+
+		<div id="toasty" aria-hidden="true">
+			<img src="/toasty.webp" alt="" />
+		</div>
+
+		<script is:inline>
+			(() => {
+				const toasty = document.getElementById('toasty');
+				if (!toasty) return;
+
+				const audio = new Audio('https://dl.xwx.tn/gallery/hosted%20assets/toasty.mp3');
+				audio.addEventListener('timeupdate', () => {
+					if (Number.isFinite(audio.duration) && audio.duration > 1 && audio.currentTime >= audio.duration - 1) {
+						audio.pause();
+					}
+				});
+				let triggered = false;
+
+				const showToasty = () => {
+					toasty.classList.add('show');
+					setTimeout(() => {
+						toasty.classList.remove('show');
+						setTimeout(() => {
+							toasty.remove();
+						}, 300);
+					}, 1200);
+				};
+
+				const trigger = () => {
+					if (triggered) return;
+					triggered = true;
+					audio.currentTime = 0;
+					audio.play()
+						.then(() => {
+							showToasty();
+						})
+						.catch(() => {
+							triggered = false;
+							const onInteract = () => {
+								if (triggered) return;
+								triggered = true;
+								audio.currentTime = 0;
+								audio.play().catch(() => {});
+								showToasty();
+							};
+							window.addEventListener('pointerdown', onInteract, { once: true });
+							window.addEventListener('keydown', onInteract, { once: true });
+						});
+				};
+
+				if (document.readyState === 'complete') {
+					trigger();
+				} else {
+					window.addEventListener('load', trigger, { once: true });
+				}
+			})();
+		</script>
+	</body>
+</html>
