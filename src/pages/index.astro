@@ -95,6 +95,7 @@
 				if (!toasty) return;
 
 				const audio = new Audio('https://dl.xwx.tn/gallery/hosted%20assets/toasty.mp3');
+				audio.preload = 'auto';
 				audio.addEventListener('timeupdate', () => {
 					if (Number.isFinite(audio.duration) && audio.duration > 1 && audio.currentTime >= audio.duration - 1) {
 						audio.pause();
@@ -122,18 +123,23 @@
 						})
 						.catch(() => {
 							triggered = false;
+							const events = ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'];
+							const detach = () => events.forEach((ev) => window.removeEventListener(ev, onInteract));
 							const onInteract = (e) => {
 								if (triggered) return;
 								if (e.target instanceof Element && e.target.closest('a')) return;
 								triggered = true;
-								window.removeEventListener('pointerdown', onInteract);
-								window.removeEventListener('keydown', onInteract);
 								audio.currentTime = 0;
-								audio.play().catch(() => {});
-								showToasty();
+								audio.play()
+									.then(() => {
+										detach();
+										showToasty();
+									})
+									.catch(() => {
+										triggered = false;
+									});
 							};
-							window.addEventListener('pointerdown', onInteract);
-							window.addEventListener('keydown', onInteract);
+							events.forEach((ev) => window.addEventListener(ev, onInteract, { passive: true }));
 						});
 				};
 
