@@ -75,8 +75,10 @@
 			<div>
 				My other domains: <a href="https://coolasf.wtf">coolasf.wtf</a> / <a href="https://omk.quest">omk.quest</a> / <a href="https://newgrounds.my">newgrounds.my</a> / <a href="https://wierdo.pw">wierdo.pw</a> / <a href="https://autistic.moe">autistic.moe</a> / <a href="https://coolguys.lol">coolguys.lol</a> / <a href="https://cooltools.lol">cooltools.lol</a> / <a href="https://astron.my">astron.my</a> / <a href="https://graphene.best">graphene.best</a>
 			</div>
-			<div style="margin-top: 12px;">
-				<a href="https://xwx.tn" target="_blank" rel="noopener noreferrer"><img src="https://xwx.tn/blinkie.png" alt="xwx.tn" style="width: 150px; height: auto;" /></a>
+			<div style="margin-top: 12px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;">
+				<a href="https://en.wikipedia.org/wiki/World_Wide_Web" target="_blank" rel="noopener noreferrer"><img src="https://adriansblinkiecollection.neocities.org/buttons/a56.png" alt="World Wide Web" style="display: block;" /></a>
+				<a href="https://www.nyan.cat/index.php?cat=original" target="_blank" rel="noopener noreferrer"><img src="https://adriansblinkiecollection.neocities.org/buttons/e23.gif" alt="nyan cat" style="display: block;" /></a>
+				<a href="https://discord.gg/tunis" target="_blank" rel="noopener noreferrer"><img src="https://adriansblinkiecollection.neocities.org/buttons/e13.gif" alt="discord.gg/tunis" style="display: block;" /></a>
 			</div>
 			<div style="margin-top: 8px;">
 				This site is FOSS: <a href="https://github.com/autistickun/domains-graveyard" target="_blank" rel="noopener noreferrer">/autistickun/domains-graveyard</a>
@@ -120,15 +122,18 @@
 						})
 						.catch(() => {
 							triggered = false;
-							const onInteract = () => {
+							const onInteract = (e) => {
 								if (triggered) return;
+								if (e.target instanceof Element && e.target.closest('a')) return;
 								triggered = true;
+								window.removeEventListener('pointerdown', onInteract);
+								window.removeEventListener('keydown', onInteract);
 								audio.currentTime = 0;
 								audio.play().catch(() => {});
 								showToasty();
 							};
-							window.addEventListener('pointerdown', onInteract, { once: true });
-							window.addEventListener('keydown', onInteract, { once: true });
+							window.addEventListener('pointerdown', onInteract);
+							window.addEventListener('keydown', onInteract);
 						});
 				};
 
